@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi produk makanan">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="270" rx="140" ry="30" fill="#DECDB5"/>
+  <ellipse cx="200" cy="262" rx="140" ry="30" fill="#FFFDF9"/>
+  <path d="M110 200h180a90 60 0 0 1-180 0z" fill="#D3BBA3"/>
+  <ellipse cx="200" cy="200" rx="90" ry="22" fill="#F3EADF"/>
+  <g fill="#8B865C">
+    <circle cx="176" cy="196" r="16"/><circle cx="222" cy="200" r="16"/><circle cx="200" cy="216" r="16"/>
+  </g>
+  <path d="M172 146c-4 10 4 12 0 24M200 138c-4 10 4 12 0 24M228 146c-4 10 4 12 0 24" fill="none" stroke="#C9B59C" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi es teh lemon sereh">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="330" rx="100" ry="14" fill="#DECDB5"/>
+  <path d="M126 112h148l-12 198a24 24 0 0 1-24 22h-76a24 24 0 0 1-24-22z" fill="#C97A2B"/>
+  <path d="M130 150h140l-4 60h-132z" fill="#B56A20"/>
+  <g fill="#FFFFFF" opacity=".55">
+    <rect x="150" y="140" width="40" height="40" rx="8" transform="rotate(-14 170 160)"/>
+    <rect x="206" y="164" width="38" height="38" rx="8" transform="rotate(18 225 183)"/>
+    <rect x="176" y="196" width="36" height="36" rx="8" transform="rotate(-8 194 214)"/>
+  </g>
+  <circle cx="222" cy="236" r="34" fill="#E9C74A"/>
+  <circle cx="222" cy="236" r="28" fill="#F6E78A"/>
+  <g stroke="#E9C74A" stroke-width="3">
+    <path d="M222 236v-28M222 236l20-20M222 236h28M222 236l20 20M222 236v28M222 236l-20 20M222 236h-28M222 236l-20-20"/>
+  </g>
+  <path d="M136 260c20-8 40 8 60 0" fill="none" stroke="#8B865C" stroke-width="6" stroke-linecap="round"/>
+  <rect x="236" y="60" width="14" height="160" rx="7" fill="#D87355" transform="rotate(16 243 140)"/>
+  <rect x="126" y="112" width="148" height="12" rx="6" fill="#E9A452"/>
+</svg>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Usaha — Katalog, pesanan, dan arus kas usaha kuliner rumahan</title>
+  <meta name="description" content="Katalog Usaha membantu usaha makanan rumahan di Indonesia menampilkan produk, mencatat pesanan WhatsApp, dan memantau uang masuk–keluar dari ponsel. Coba demo tanpa server.">
+  <meta name="theme-color" content="#D3BBA3">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="public">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <div id="storage-notice"></div>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="assets/logo.svg" width="36" height="36" alt="">
+        Katalog Usaha
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#fitur">Fitur</a>
+        <a href="catalog.html">Katalog Toko Contoh</a>
+        <a class="btn btn-primary" href="admin.html">Coba Dashboard</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Untuk usaha kuliner rumahan di Indonesia</p>
+          <h1 class="display" id="hero-title">Katalog, pesanan, dan arus kas usaha rumahan dalam satu tempat.</h1>
+          <p class="lead">Katalog Usaha membantu penjual makanan rumahan menampilkan produk, mencatat pesanan WhatsApp, dan memantau uang masuk–keluar langsung dari ponsel.</p>
+          <div class="cluster hero-actions">
+            <a class="btn btn-primary" href="catalog.html">Lihat Katalog Toko Contoh</a>
+            <a class="btn btn-outline" href="admin.html">Coba Dashboard Pemilik</a>
+          </div>
+          <p class="hero-note">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            Demo tanpa server: data contoh tersimpan di browser Anda, tidak dikirim ke mana pun.
+          </p>
+        </div>
+
+        <div class="hero-visual" id="hero-visual">
+          <div class="hero-stage">
+            <svg class="hero-static" viewBox="0 0 400 500" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <ellipse cx="200" cy="368" rx="172" ry="40" fill="#E2D2BB"/>
+              <ellipse cx="200" cy="356" rx="172" ry="40" fill="#FFFDF9"/>
+              <ellipse cx="200" cy="356" rx="172" ry="40" fill="none" stroke="#8B865C" stroke-width="4" opacity=".55"/>
+              <path d="M88 268h144a72 48 0 0 1-144 0z" fill="#D87355"/>
+              <ellipse cx="160" cy="268" rx="72" ry="18" fill="#E9A24A"/>
+              <path d="M218 302h104a52 34 0 0 1-104 0z" fill="#D3BBA3"/>
+              <ellipse cx="270" cy="302" rx="52" ry="13" fill="#F3EADF"/>
+              <rect x="238" y="338" width="46" height="24" rx="5" fill="#5A3A2A" transform="rotate(12 261 350)"/>
+              <rect x="238" y="332" width="46" height="9" rx="4" fill="#F2D06B" transform="rotate(12 261 336)"/>
+              <circle cx="70" cy="196" r="14" fill="#8B865C"/>
+              <circle cx="148" cy="150" r="16" fill="#A39C6E"/>
+              <circle cx="236" cy="186" r="14" fill="#8B865C"/>
+              <circle cx="322" cy="160" r="15" fill="#A39C6E"/>
+              <circle cx="292" cy="96" r="12" fill="#8B865C"/>
+              <path d="M330 250c-6 14 6 16 0 32" fill="none" stroke="#A94A30" stroke-width="16" stroke-linecap="round"/>
+              <rect x="328" y="232" width="5" height="18" rx="2.5" fill="#8B865C" transform="rotate(18 330 241)"/>
+            </svg>
+            <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+            <a class="mock mock-catalog" id="mock-catalog" href="catalog.html" aria-label="Lihat katalog toko contoh">
+              <img id="mock-product-img" src="assets/img/risoles.svg" alt="" width="400" height="240">
+              <span class="mock-body">
+                <span class="mock-label">Katalog pelanggan</span>
+                <span class="mock-name" id="mock-product-name">Risoles Ragout Ayam (isi 5)</span>
+                <span class="mock-price" id="mock-product-price">Rp 25.000</span>
+                <span class="mock-btn">Pesan via WhatsApp</span>
+              </span>
+            </a>
+
+            <a class="mock mock-dashboard" id="mock-dashboard" href="admin.html" aria-label="Buka dashboard pemilik (demo)">
+              <span class="mock-body">
+                <span class="mock-label">Dashboard pemilik</span>
+                <span class="mock-kpis">
+                  <span class="mock-kpi">Pemasukan<strong id="mock-in">Rp 695.000</strong></span>
+                  <span class="mock-kpi">Pengeluaran<strong id="mock-out">Rp 470.000</strong></span>
+                  <span class="mock-kpi wide">Selisih kas (arus kas)<strong id="mock-net">Rp 225.000</strong></span>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tentang ================= -->
+    <section class="section" id="tentang" aria-labelledby="tentang-title">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">Tentang Katalog Usaha</p>
+          <h2 class="display" id="tentang-title">Dibuat untuk usaha kecil yang jualan lewat WhatsApp</h2>
+          <p>Banyak usaha mikro di Indonesia mengambil pesanan lewat chat WhatsApp. Catatan pesanan tersebar di memo, buku, dan pesan masuk; uang pesanan tercampur dengan uang belanja rumah; dan pemilik baru tahu untung atau rugi jauh di kemudian hari.</p>
+          <p>Katalog Usaha hadir untuk situasi itu: katalog sederhana untuk pelanggan, catatan pesanan dan pembayaran untuk pemilik, serta ringkasan kas yang langsung terbaca. Tanpa istilah akuntansi, tanpa aplikasi tambahan, cukup ponsel dan browser.</p>
+        </div>
+        <ol class="steps reveal" aria-label="Cara kerja Katalog Usaha">
+          <li><strong>Buat katalog</strong><span>Masukkan foto, harga, dan ketersediaan produk. Pelanggan melihatnya lewat tautan dan memesan lewat WhatsApp.</span></li>
+          <li><strong>Catat pesanan</strong><span>Setelah pesanan dikonfirmasi, simpan ke dashboard dan tandai lunas saat uang diterima.</span></li>
+          <li><strong>Pantau arus kas</strong><span>Lihat uang masuk, uang keluar, dan selisihnya per hari, minggu, atau bulan.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Fitur ================= -->
+    <section class="section section-alt" id="fitur" aria-labelledby="fitur-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Fitur</p>
+          <h2 class="display" id="fitur-title">Tiga hal yang paling dibutuhkan penjual rumahan</h2>
+          <p>Fitur sengaja dibuat sedikit dan langsung ke tujuan, supaya pencatatan bisa selesai sambil menunggu kukusan matang.</p>
+        </div>
+        <div class="card-grid cols-3">
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 13h4M7 16.5h7"/></svg>
+            </div>
+            <h3>Katalog Online</h3>
+            <p>Tampilkan foto, harga, dan ketersediaan produk. Pelanggan memilih jumlah, lalu menghubungi lewat WhatsApp dengan pesan yang sudah tersusun rapi.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon alt" aria-hidden="true">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="m13 7 4 4"/></svg>
+            </div>
+            <h3>Catat Pesanan</h3>
+            <p>Simpan pesanan yang sudah dikonfirmasi, tandai saat dibayar, dan catat tanggalnya. Riwayat pesanan tetap tersimpan meski harga produk berubah.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon olive" aria-hidden="true">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg>
+            </div>
+            <h3>Pantau Arus Kas</h3>
+            <p>Lihat uang masuk dari pesanan lunas, uang keluar untuk belanja dan operasional, serta selisihnya per hari, minggu, atau bulan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Toko contoh ================= -->
+    <section class="section" id="katalog" aria-labelledby="katalog-title">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <p class="eyebrow">Toko contoh</p>
+            <h2 class="display" id="katalog-title">Intip katalog dari toko contoh kami</h2>
+            <p id="showcase-desc">Produk berikut diambil langsung dari data toko contoh di browser ini.</p>
+          </div>
+          <a class="btn btn-secondary" href="catalog.html">Lihat Katalog</a>
+        </div>
+        <div class="showcase-grid" id="showcase-grid" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+        </div>
+        <noscript><p class="banner banner-info">Aktifkan JavaScript untuk melihat produk toko contoh.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= Pembaruan ================= -->
+    <section class="section section-alt" id="pembaruan" aria-labelledby="pembaruan-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pembaruan terbaru</p>
+          <h2 class="display" id="pembaruan-title">Kabar terbaru dari toko</h2>
+          <p>Pembaruan dikelola pemilik toko lewat dashboard dan hanya tampil di sini jika sudah diterbitkan.</p>
+        </div>
+        <div class="update-list" id="update-list" aria-busy="true">
+          <div class="skeleton" style="min-height:180px" aria-hidden="true"></div>
+          <div class="skeleton" style="min-height:180px" aria-hidden="true"></div>
+          <div class="skeleton" style="min-height:180px" aria-hidden="true"></div>
+        </div>
+        <noscript><p class="banner banner-info">Aktifkan JavaScript untuk melihat pembaruan dari dashboard.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= Testimoni ================= -->
+    <section class="section" aria-labelledby="testimoni-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Testimoni</p>
+          <h2 class="display" id="testimoni-title">Cerita pengguna</h2>
+          <div class="banner banner-demo" role="note"><strong>Contoh untuk demo.</strong> Nama, peran, dan kutipan di bawah ini dibuat untuk presentasi, bukan pelanggan nyata.</div>
+        </div>
+        <div class="quote-grid">
+          <figure class="quote reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote><p>Dulu pesanan brownies saya catat di buku tulis dan sering lupa siapa yang sudah transfer. Sekarang saya buka dashboard, centang yang lunas, selesai.</p></blockquote>
+            <figcaption class="quote-author"><span class="avatar" aria-hidden="true">RM</span><span><strong>Rina Maharani</strong><span>Pemilik kue rumahan, Bandung</span></span></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote><p>Pelanggan tinggal pilih risoles, isi jumlah, dan pesan WhatsApp-nya sudah jadi. Saya cukup balas tersedia atau tidak, lalu mencatatnya di dashboard.</p></blockquote>
+            <figcaption class="quote-author"><span class="avatar alt" aria-hidden="true">DK</span><span><strong>Dedi Kurniawan</strong><span>Penjual risoles dan frozen food, Semarang</span></span></figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote><p>Yang paling membantu adalah kolom pengeluaran per kategori. Ternyata biaya kemasan saya hampir sama dengan bahan baku, jadi bisa saya atur ulang.</p></blockquote>
+            <figcaption class="quote-author"><span class="avatar olive" aria-hidden="true">SW</span><span><strong>Sari Wulandari</strong><span>Katering mini, Yogyakarta</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Ajakan ================= -->
+    <section class="section section-alt-2 cta" aria-labelledby="cta-title">
+      <div class="container cluster cta-row">
+        <div>
+          <h2 class="display" id="cta-title">Coba sendiri dalam dua menit</h2>
+          <p>Masuk ke dashboard demo, ubah produk atau catat pesanan, lalu buka katalognya dan lihat perubahannya.</p>
+        </div>
+        <a class="btn btn-primary" href="admin.html">Coba Dashboard</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Katalog Usaha</p>
+          <p>Katalog, catatan pesanan, dan arus kas untuk usaha makanan rumahan yang jualan lewat WhatsApp.</p>
+        </div>
+        <nav aria-label="Navigasi footer">
+          <h3>Navigasi</h3>
+          <ul>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="catalog.html">Katalog Toko Contoh</a></li>
+            <li><a href="admin.html">Dashboard Pemilik</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Kontak (contoh)</h3>
+          <address>
+            <a href="mailto:halo@katalog-usaha.example">halo@katalog-usaha.example</a><br>
+            WhatsApp 0812-0000-0000<br>
+            Yogyakarta, Indonesia
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Katalog Usaha. Situs demo untuk presentasi, bukan layanan komersial.</p>
+        <p>Data contoh hanya tersimpan di browser Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="post-dialog" class="dialog" aria-labelledby="post-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Pembaruan</p>
+          <h2 class="dialog-title" id="post-dialog-title"></h2>
+          <p class="dialog-subtitle" id="post-dialog-date"></p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <p class="post-body" id="post-dialog-body"></p>
+    </div>
+  </dialog>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/landing.js" defer></script>
+  <script src="js/hero-scene.js" defer></script>
+</body>
+</html>

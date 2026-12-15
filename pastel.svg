@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi pastel tutup ayam">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="318" rx="150" ry="14" fill="#DECDB5"/>
+  <rect x="56" y="170" width="288" height="34" rx="12" fill="#D87355"/>
+  <path d="M70 204h260l-14 100a16 16 0 0 1-16 14H100a16 16 0 0 1-16-14z" fill="#C96346"/>
+  <ellipse cx="200" cy="186" rx="136" ry="24" fill="#E2A65B"/>
+  <path d="M76 184c20-14 40 10 62-4s40 10 62-4 40 10 62-4 40 10 62-4" fill="none" stroke="#F2C98A" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#C98A3F">
+    <circle cx="120" cy="192" r="4"/><circle cx="160" cy="198" r="3.5"/><circle cx="220" cy="190" r="4"/><circle cx="262" cy="196" r="3.5"/><circle cx="196" cy="204" r="3"/>
+  </g>
+  <g fill="#E4573C">
+    <circle cx="92" cy="176" r="7"/><circle cx="308" cy="176" r="7"/>
+  </g>
+  <g fill="#8B865C">
+    <circle cx="94" cy="176" r="2.5"/><circle cx="310" cy="176" r="2.5"/>
+  </g>
+  <path d="M150 120c-4 10 4 12 0 24M200 108c-4 10 4 12 0 24M250 120c-4 10 4 12 0 24" fill="none" stroke="#D3BBA3" stroke-width="5" stroke-linecap="round"/>
+</svg>

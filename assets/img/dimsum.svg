@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi dimsum ayam udang">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="338" rx="140" ry="12" fill="#DECDB5"/>
+  <circle cx="200" cy="220" r="148" fill="#C89B5A"/>
+  <circle cx="200" cy="210" r="148" fill="#D9AE6D"/>
+  <circle cx="200" cy="210" r="126" fill="#B5884A"/>
+  <circle cx="200" cy="210" r="126" fill="none" stroke="#A57836" stroke-width="4"/>
+  <circle cx="200" cy="210" r="94" fill="none" stroke="#A57836" stroke-width="3"/>
+  <circle cx="200" cy="210" r="62" fill="none" stroke="#A57836" stroke-width="3"/>
+  <g stroke="#E2D3BE" stroke-width="3">
+    <circle cx="146" cy="184" r="42" fill="#F5EDE0"/>
+    <circle cx="254" cy="184" r="42" fill="#F5EDE0"/>
+    <circle cx="146" cy="244" r="42" fill="#F5EDE0"/>
+    <circle cx="254" cy="244" r="42" fill="#F5EDE0"/>
+  </g>
+  <g fill="#E9864A">
+    <circle cx="146" cy="184" r="10"/><circle cx="254" cy="184" r="10"/><circle cx="146" cy="244" r="10"/><circle cx="254" cy="244" r="10"/>
+  </g>
+  <g fill="#8B865C">
+    <circle cx="200" cy="212" r="4"/><circle cx="212" cy="200" r="3.5"/><circle cx="190" cy="202" r="3.5"/>
+    <circle cx="204" cy="226" r="3.5"/><circle cx="218" cy="216" r="3.5"/>
+  </g>
+</svg>

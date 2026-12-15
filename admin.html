@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pemilik (Demo) — Katalog Usaha</title>
+  <meta name="description" content="Dashboard demo Katalog Usaha: catat pesanan, tandai pembayaran, pantau arus kas, kelola produk dan postingan toko contoh.">
+  <meta name="theme-color" content="#0F1B36">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div id="storage-notice"></div>
+
+  <!-- Layar masuk (demo) -->
+  <main id="login-view" class="auth" hidden>
+    <div class="auth-card">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="assets/logo.svg" width="36" height="36" alt="">
+        Katalog Usaha
+      </a>
+      <span class="badge badge-accent">Mode demo — tanpa server</span>
+      <h1>Dashboard Pemilik</h1>
+      <p class="muted">Masuk untuk mengelola katalog, pesanan, dan arus kas toko contoh.</p>
+      <form id="login-form" novalidate>
+        <p class="form-error" hidden></p>
+        <div class="field">
+          <label for="login-name">Nama pemilik (bebas, hanya untuk tampilan)</label>
+          <input class="input" id="login-name" name="name" type="text" autocomplete="off" maxlength="60" placeholder="mis. Bu Sari" data-autofocus>
+          <p class="hint">Tidak ada kata sandi. Nama ini hanya ditampilkan di sudut dashboard.</p>
+          <p class="field-error" data-error-for="name" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Masuk ke Dashboard</button>
+      </form>
+      <div class="auth-notes">
+        <p><strong>Login demo, bukan keamanan sungguhan.</strong> Kata sandi tidak diperlukan dan tidak diminta. Autentikasi berbasis browser tidak aman — siapa pun yang membuka laman ini bisa masuk. Jangan masukkan kata sandi atau data asli.</p>
+        <p><strong>Data tersimpan di browser ini.</strong> Perubahan produk, pengaturan, pesanan, pengeluaran, dan postingan disimpan di localStorage browser ini, tanpa server. Perubahan terlihat di katalog hanya pada browser dan origin yang sama; tidak dipublikasikan ke perangkat lain dan tidak dibagikan ke pelanggan.</p>
+        <p><strong>Untuk layanan nyata</strong> bagi banyak usaha diperlukan backend, autentikasi yang aman, dan penyimpanan data bersama (basis data), sehingga katalog dapat dibuka pelanggan dari perangkat mana pun.</p>
+      </div>
+      <a class="auth-back" href="index.html">Kembali ke beranda</a>
+    </div>
+  </main>
+
+  <!-- Aplikasi dashboard -->
+  <div id="app-view" hidden>
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <a class="logo" href="index.html" data-action="site-home">
+          <img class="logo-mark small" src="assets/logo.svg" width="32" height="32" alt="">
+          Katalog Usaha
+        </a>
+        <div class="admin-session">
+          <span class="badge badge-accent">Mode demo</span>
+          <span class="admin-user" id="admin-user">Pemilik</span>
+          <button type="button" class="btn btn-sm" id="logout-btn">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-shell">
+      <nav class="admin-nav" id="admin-nav" aria-label="Navigasi dashboard"></nav>
+      <main id="main" class="admin-main" tabindex="-1">
+        <div id="view"></div>
+      </main>
+    </div>
+
+    <button type="button" class="fab" id="fab" aria-label="Tambah catatan baru" aria-haspopup="dialog">+</button>
+  </div>
+
+  <!-- Lembar aksi cepat -->
+  <dialog id="sheet-dialog" class="dialog dialog-sm" data-static aria-labelledby="sheet-title">
+    <div class="dialog-inner">
+      <h2 class="dialog-title" id="sheet-title">Tambah catatan</h2>
+      <div class="sheet-list" id="sheet-list"></div>
+      <div class="dialog-actions"><button type="button" class="btn btn-block" data-close>Batal</button></div>
+    </div>
+  </dialog>
+
+  <!-- Produk -->
+  <dialog id="product-dialog" class="dialog" data-static aria-labelledby="product-dialog-title">
+    <form id="product-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Produk</p>
+          <h2 class="dialog-title" id="product-dialog-title">Produk baru</h2>
+          <p class="dialog-subtitle">Perubahan langsung tampil di katalog pada browser ini.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="p-name">Nama produk</label>
+            <input class="input" id="p-name" name="name" maxlength="80" required>
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="p-category">Kategori</label>
+            <input class="input" id="p-category" name="category" list="p-categories" maxlength="40" required placeholder="mis. Makanan Beku">
+            <datalist id="p-categories"></datalist>
+            <p class="field-error" data-error-for="category" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-desc">Deskripsi <span class="opt">(opsional)</span></label>
+          <textarea id="p-desc" name="description" maxlength="300" rows="3"></textarea>
+        </div>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="p-price">Harga (rupiah, bulat)</label>
+            <input class="input" id="p-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 25000 atau 25.000" required aria-describedby="p-price-preview">
+            <p class="money-preview" id="p-price-preview" data-money-preview aria-live="polite"></p>
+            <p class="field-error" data-error-for="price" hidden></p>
+          </div>
+          <div class="field">
+            <label for="p-image">URL atau path gambar <span class="opt">(opsional)</span></label>
+            <input class="input" id="p-image" name="image" type="text" autocomplete="off" placeholder="assets/img/bakso.svg atau https://…">
+            <p class="hint">Kosongkan untuk memakai ilustrasi bawaan. Hanya URL http(s) atau path relatif di situs ini.</p>
+            <p class="field-error" data-error-for="image" hidden></p>
+          </div>
+        </div>
+        <div class="image-preview"><img id="p-image-preview" src="assets/img/placeholder.svg" alt="Pratinjau gambar produk" width="72" height="72"></div>
+        <div class="switch-row">
+          <div>
+            <p class="field-label">Tersedia untuk dipesan</p>
+            <p class="hint">Nonaktifkan bila stok habis; pelanggan tidak bisa memesan produk ini.</p>
+          </div>
+          <label class="switch">
+            <span class="sr-only">Produk tersedia untuk dipesan</span>
+            <input type="checkbox" id="p-available" name="available" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="product-submit">Simpan produk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pesanan -->
+  <dialog id="order-dialog" class="dialog" data-static aria-labelledby="order-dialog-title">
+    <form id="order-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Pesanan</p>
+          <h2 class="dialog-title" id="order-dialog-title">Catat pesanan</h2>
+          <p class="dialog-subtitle" id="order-dialog-sub">Pesanan baru otomatis berstatus "Belum Dibayar".</p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="o-customer">Nama pelanggan</label>
+            <input class="input" id="o-customer" name="customerName" maxlength="80" required autocomplete="off">
+            <p class="field-error" data-error-for="customerName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="o-date">Tanggal pesanan</label>
+            <input class="input" type="date" id="o-date" name="orderDate" required>
+            <p class="field-error" data-error-for="orderDate" hidden></p>
+          </div>
+        </div>
+        <fieldset class="line-editor">
+          <legend>Produk yang dipesan</legend>
+          <p class="banner banner-info" id="order-locked-note" hidden>Produk dan jumlah terkunci karena pesanan sudah lunas. Hapus pembayarannya terlebih dahulu bila perlu mengubah pesanan.</p>
+          <div id="order-lines"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="add-line">+ Tambah produk</button>
+        </fieldset>
+        <div class="field">
+          <label for="o-note">Catatan <span class="opt">(opsional)</span></label>
+          <textarea id="o-note" name="note" rows="2" maxlength="200"></textarea>
+        </div>
+        <div class="order-total-bar"><span>Total pesanan</span><strong id="order-form-total">Rp 0</strong></div>
+        <p class="hint">Total = harga satuan × jumlah. Nama dan harga satuan disimpan bersama pesanan, sehingga mengubah harga produk tidak mengubah pesanan lama.</p>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="order-submit">Simpan pesanan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tandai lunas -->
+  <dialog id="pay-dialog" class="dialog dialog-sm" data-static aria-labelledby="pay-dialog-title">
+    <form id="pay-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Pembayaran</p>
+          <h2 class="dialog-title" id="pay-dialog-title">Tandai pesanan lunas</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <p class="dialog-text" id="pay-summary"></p>
+        <div class="field">
+          <label for="pay-date">Tanggal uang diterima</label>
+          <input class="input" type="date" id="pay-date" name="paymentDate" required>
+          <p class="hint">Tanggal ini menentukan periode laporan kas. Satu pembayaran penuh per pesanan.</p>
+          <p class="field-error" data-error-for="paymentDate" hidden></p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary">Tandai Lunas</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Koreksi tanggal pembayaran -->
+  <dialog id="paydate-dialog" class="dialog dialog-sm" data-static aria-labelledby="paydate-dialog-title">
+    <form id="paydate-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Koreksi pembayaran</p>
+          <h2 class="dialog-title" id="paydate-dialog-title">Ubah tanggal pembayaran</h2>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <p class="dialog-text" id="paydate-summary"></p>
+        <div class="field">
+          <label for="paydate-date">Tanggal uang diterima</label>
+          <input class="input" type="date" id="paydate-date" name="paymentDate" required>
+          <p class="hint">Laporan kas dihitung ulang dari tanggal baru. Status pesanan tetap Lunas.</p>
+          <p class="field-error" data-error-for="paymentDate" hidden></p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan tanggal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pengeluaran -->
+  <dialog id="expense-dialog" class="dialog" data-static aria-labelledby="expense-dialog-title">
+    <form id="expense-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Arus kas</p>
+          <h2 class="dialog-title" id="expense-dialog-title">Catat pengeluaran</h2>
+          <p class="dialog-subtitle">Pengeluaran mengurangi kas pada tanggal yang dicatat.</p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <div class="form-grid cols-2">
+          <div class="field">
+            <label for="e-date">Tanggal</label>
+            <input class="input" type="date" id="e-date" name="date" required>
+            <p class="field-error" data-error-for="date" hidden></p>
+          </div>
+          <div class="field">
+            <label for="e-category">Kategori</label>
+            <select class="input" id="e-category" name="category" required></select>
+            <p class="field-error" data-error-for="category" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="e-amount">Jumlah (rupiah, bulat)</label>
+          <input class="input" id="e-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 150000 atau 150.000" required aria-describedby="e-amount-preview">
+          <p class="money-preview" id="e-amount-preview" data-money-preview aria-live="polite"></p>
+          <p class="field-error" data-error-for="amount" hidden></p>
+        </div>
+        <div class="field">
+          <label for="e-note">Catatan <span class="opt">(opsional)</span></label>
+          <textarea id="e-note" name="note" rows="2" maxlength="200" placeholder="mis. Tepung terigu premium 5 kg"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="expense-submit">Simpan pengeluaran</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Postingan -->
+  <dialog id="post-dialog" class="dialog" data-static aria-labelledby="post-dialog-title">
+    <form id="post-form" novalidate>
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Mikroblog</p>
+          <h2 class="dialog-title" id="post-dialog-title">Postingan baru</h2>
+          <p class="dialog-subtitle">Postingan yang diterbitkan tampil di halaman utama (browser ini).</p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="form-error" hidden></p>
+        <div class="field">
+          <label for="post-title">Judul</label>
+          <input class="input" id="post-title" name="title" maxlength="120" required autocomplete="off">
+          <p class="field-error" data-error-for="title" hidden></p>
+        </div>
+        <div class="field">
+          <label for="post-body">Isi postingan</label>
+          <textarea id="post-body" name="body" rows="5" maxlength="2000" required></textarea>
+          <p class="hint">Teks biasa. Karakter HTML tidak dijalankan.</p>
+          <p class="field-error" data-error-for="body" hidden></p>
+        </div>
+        <fieldset class="field">
+          <legend>Status</legend>
+          <div class="radio-row">
+            <label class="radio-card">
+              <input type="radio" name="status" value="draft" checked>
+              <span><strong>Draf</strong><small>Tersimpan di dashboard, tidak tampil di halaman utama.</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="status" value="published">
+              <span><strong>Terbitkan</strong><small>Langsung tampil di "Pembaruan Terbaru" halaman utama (browser ini).</small></span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Batal</button>
+        <button type="submit" class="btn btn-primary" id="post-submit">Simpan postingan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="banner banner-warn">Dashboard memerlukan JavaScript untuk mengelola data contoh.</p></noscript>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/admin-products.js" defer></script>
+  <script src="js/admin-orders.js" defer></script>
+  <script src="js/admin-expenses.js" defer></script>
+  <script src="js/admin-posts.js" defer></script>
+</body>
+</html>

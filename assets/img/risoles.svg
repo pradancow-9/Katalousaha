@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi risoles ragout ayam">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="256" rx="152" ry="38" fill="#DECDB5"/>
+  <ellipse cx="200" cy="246" rx="152" ry="38" fill="#FFFDF9"/>
+  <ellipse cx="200" cy="246" rx="118" ry="26" fill="none" stroke="#EADFCF" stroke-width="4"/>
+  <g stroke="#C98A3F" stroke-width="3">
+    <rect x="96" y="206" width="86" height="40" rx="20" fill="#E2A65B" transform="rotate(-12 139 226)"/>
+    <rect x="160" y="222" width="86" height="40" rx="20" fill="#EBB56B" transform="rotate(6 203 242)"/>
+    <rect x="226" y="198" width="86" height="40" rx="20" fill="#E2A65B" transform="rotate(-8 269 218)"/>
+  </g>
+  <g fill="#F6D59C">
+    <circle cx="128" cy="226" r="5"/><circle cx="152" cy="232" r="4"/><circle cx="146" cy="214" r="3.5"/>
+    <circle cx="196" cy="242" r="5"/><circle cx="218" cy="250" r="4"/><circle cx="214" cy="232" r="3.5"/>
+    <circle cx="262" cy="216" r="5"/><circle cx="284" cy="222" r="4"/><circle cx="278" cy="204" r="3.5"/>
+  </g>
+  <g fill="#8B865C">
+    <circle cx="112" cy="262" r="5"/><circle cx="122" cy="270" r="4"/><circle cx="292" cy="258" r="5"/><circle cx="300" cy="268" r="4"/>
+  </g>
+  <path d="M150 150c-4 8 4 10 0 18M200 138c-4 8 4 10 0 18M250 150c-4 8 4 10 0 18" fill="none" stroke="#D3BBA3" stroke-width="5" stroke-linecap="round"/>
+</svg>

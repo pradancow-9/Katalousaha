@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi brownies kukus keju">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="286" rx="152" ry="30" fill="#DECDB5"/>
+  <ellipse cx="200" cy="278" rx="152" ry="30" fill="#FFFDF9"/>
+  <g>
+    <path d="M110 200h70l14 18v50h-70l-14-18z" fill="#5A3A2A"/>
+    <path d="M110 200l14-18h70l-14 18z" fill="#F2D06B"/>
+    <path d="M180 200l14-18v50l-14 18z" fill="#6E452F"/>
+    <path d="M196 224h70l14 18v50h-70l-14-18z" fill="#5A3A2A"/>
+    <path d="M196 224l14-18h70l-14 18z" fill="#F2D06B"/>
+    <path d="M266 224l14-18v50l-14 18z" fill="#6E452F"/>
+    <path d="M150 236h70l14 18v50h-70l-14-18z" fill="#6E452F"/>
+    <path d="M150 236l14-18h70l-14 18z" fill="#F6DD86"/>
+    <path d="M220 236l14-18v50l-14 18z" fill="#5A3A2A"/>
+  </g>
+  <g fill="#F2D06B">
+    <circle cx="130" cy="204" r="3"/><circle cx="160" cy="198" r="3"/><circle cx="216" cy="228" r="3"/><circle cx="244" cy="226" r="3"/>
+    <circle cx="172" cy="242" r="3"/><circle cx="196" cy="238" r="3"/><circle cx="206" cy="262" r="3"/>
+  </g>
+  <g fill="#3E271A">
+    <circle cx="130" cy="244" r="3"/><circle cx="160" cy="256" r="2.5"/><circle cx="216" cy="266" r="3"/><circle cx="250" cy="278" r="2.5"/><circle cx="176" cy="284" r="3"/>
+  </g>
+  <g fill="#8B865C">
+    <circle cx="96" cy="266" r="5"/><circle cx="108" cy="276" r="4"/><circle cx="306" cy="250" r="5"/><circle cx="296" cy="260" r="4"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Ilustrasi semangkuk bakso sapi">
+  <rect width="400" height="400" fill="#F6EEE3"/>
+  <circle cx="200" cy="200" r="172" fill="#EFE2D1"/>
+  <ellipse cx="200" cy="330" rx="120" ry="16" fill="#DECDB5"/>
+  <path d="M70 190h260a130 88 0 0 1-260 0z" fill="#D87355"/>
+  <ellipse cx="200" cy="190" rx="130" ry="34" fill="#E8967A"/>
+  <ellipse cx="200" cy="190" rx="112" ry="26" fill="#E9A24A"/>
+  <g stroke="#E1D4C2" stroke-width="3">
+    <circle cx="150" cy="184" r="28" fill="#F7F1E6"/>
+    <circle cx="210" cy="178" r="28" fill="#F7F1E6"/>
+    <circle cx="256" cy="194" r="26" fill="#F7F1E6"/>
+    <circle cx="184" cy="202" r="26" fill="#F7F1E6"/>
+  </g>
+  <g fill="#8B865C">
+    <circle cx="118" cy="188" r="4"/><circle cx="128" cy="200" r="3.5"/><circle cx="236" cy="168" r="4"/>
+    <circle cx="282" cy="186" r="3.5"/><circle cx="146" cy="214" r="3.5"/><circle cx="222" cy="212" r="4"/>
+  </g>
+  <path d="M110 232c10 10 30 10 40 0" fill="none" stroke="#F7F1E6" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+</svg>

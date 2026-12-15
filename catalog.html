@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Toko Contoh — Katalog Usaha</title>
+  <meta name="description" content="Katalog pelanggan dari toko contoh Katalog Usaha: lihat produk, pilih jumlah, lalu pesan lewat WhatsApp.">
+  <meta name="theme-color" content="#D3BBA3">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="public">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <div id="storage-notice"></div>
+
+  <header class="site-header" data-site-header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-mark" src="assets/logo.svg" width="36" height="36" alt="">
+        Katalog Usaha
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="index.html#tentang">Tentang</a>
+        <a href="index.html#fitur">Fitur</a>
+        <a href="index.html">Beranda</a>
+        <a class="btn btn-primary" href="admin.html">Coba Dashboard</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <div class="container">
+      <section class="store-header" aria-labelledby="store-name">
+        <div class="store-avatar">
+          <img class="logo-mark" src="assets/logo.svg" width="36" height="36" alt="">
+        </div>
+        <div>
+          <div class="cluster">
+            <span class="badge badge-accent">Toko contoh (demo)</span>
+            <span class="badge badge-ok" id="store-wa-badge" hidden></span>
+          </div>
+          <h1 class="display" id="store-name">Rumah Rasa Bu Sari</h1>
+          <p class="store-desc" id="store-desc">Makanan beku, kue, dan katering mini buatan rumahan di Sleman, Yogyakarta.</p>
+        </div>
+      </section>
+
+      <div class="banner banner-demo store-banner" id="demo-banner" role="note">
+        <strong>Toko contoh.</strong> Ini usaha fiktif untuk presentasi Katalog Usaha, bukan toko nyata.
+      </div>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <h2 class="sr-only" id="catalog-title">Daftar produk</h2>
+        <div class="catalog-toolbar">
+          <div class="search-field">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+            <label class="sr-only" for="search">Cari produk</label>
+            <input class="input" id="search" type="search" placeholder="Cari produk, mis. bakso" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="chips" id="category-chips" role="group" aria-label="Filter kategori"></div>
+        </div>
+        <p class="result-meta" id="result-meta" aria-live="polite">Memuat produk…</p>
+        <div class="product-grid" id="product-grid" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+          <div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+        </div>
+        <noscript><p class="banner banner-info">Aktifkan JavaScript untuk melihat katalog produk.</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Katalog Usaha</p>
+          <p>Katalog, catatan pesanan, dan arus kas untuk usaha makanan rumahan yang jualan lewat WhatsApp.</p>
+        </div>
+        <nav aria-label="Navigasi footer">
+          <h3>Navigasi</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#tentang">Tentang</a></li>
+            <li><a href="index.html#fitur">Fitur</a></li>
+            <li><a href="admin.html">Dashboard Pemilik</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Kontak (contoh)</h3>
+          <address>
+            <a href="mailto:halo@katalog-usaha.example">halo@katalog-usaha.example</a><br>
+            WhatsApp 0812-0000-0000<br>
+            Yogyakarta, Indonesia
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Katalog Usaha. Situs demo untuk presentasi, bukan layanan komersial.</p>
+        <p>Data contoh hanya tersimpan di browser Anda.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="wa-dialog" class="dialog" aria-labelledby="wa-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Pratinjau pesan WhatsApp</p>
+          <h2 class="dialog-title" id="wa-dialog-title">Pesan pesanan Anda</h2>
+          <p class="dialog-subtitle" id="wa-dialog-sub"></p>
+        </div>
+        <button class="dialog-close" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="banner banner-info" id="wa-dialog-note"></div>
+        <pre class="message-preview" id="wa-dialog-message"></pre>
+        <div class="dialog-actions">
+          <button class="btn btn-outline" id="wa-copy" type="button">Salin pesan</button>
+          <a class="btn btn-primary" id="wa-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</body>
+</html>

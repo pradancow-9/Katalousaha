@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Katalog Usaha">
+  <rect width="64" height="64" rx="16" fill="#0F1B36"/>
+  <path d="M24 21c-2.5 3.5 2.5 4.5 0 8M32 18c-2.5 3.5 2.5 4.5 0 8M40 21c-2.5 3.5 2.5 4.5 0 8" fill="none" stroke="#D3BBA3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M12 33h40a20 13 0 0 1-40 0z" fill="#D87355"/>
+  <rect x="8" y="31" width="48" height="5" rx="2.5" fill="#D3BBA3"/>
+  <circle cx="32" cy="38" r="5" fill="#8B865C"/>
+</svg>
